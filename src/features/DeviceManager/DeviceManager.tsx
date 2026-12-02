@@ -28,7 +28,8 @@ import {
   TerminalIcon,
   ZapIcon,
 } from 'lucide-react';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
+import { labelDevices } from '@lobechat/utils/deviceLabel';
 import { useTranslation } from 'react-i18next';
 
 import ManagedDeviceCreateEntry from '@/business/client/features/ManagedDeviceCreateEntry';
@@ -313,6 +314,8 @@ const DeviceManager = memo<DeviceManagerProps>((props) => {
   const showVisibilityFilter = isWorkspace && devices.length > 0;
   const { emptyKind, keyword, setKeyword, setVisibilityFilter, visibilityFilter, visibleDevices } =
     useDeviceListFilter(devices, { visibility: showVisibilityFilter });
+  // Labelled over the whole list, so a filter never changes what a card is called.
+  const deviceLabels = useMemo(() => labelDevices(devices), [devices]);
   const isSearching = keyword.trim().length > 0;
   const managedDevices = visibleDevices.filter(isManagedCloudDevice);
   const ownDevices = visibleDevices.filter((d) => !isManagedCloudDevice(d));
@@ -588,6 +591,7 @@ const DeviceManager = memo<DeviceManagerProps>((props) => {
                   {managedDevices.map((device) => (
                     <DeviceCard
                       device={device}
+                      displayName={deviceLabels.get(device.deviceId)}
                       isCurrent={isCurrent(device.deviceId)}
                       key={device.deviceId}
                       onOpen={() => onOpenDevice(device.deviceId)}
@@ -632,6 +636,7 @@ const DeviceManager = memo<DeviceManagerProps>((props) => {
                 {ownDevices.map((device) => (
                   <DeviceCard
                     device={device}
+                    displayName={deviceLabels.get(device.deviceId)}
                     isCurrent={isCurrent(device.deviceId)}
                     key={device.deviceId}
                     onOpen={() => onOpenDevice(device.deviceId)}
@@ -646,6 +651,7 @@ const DeviceManager = memo<DeviceManagerProps>((props) => {
           {visibleDevices.map((device) => (
             <DeviceCard
               device={device}
+              displayName={deviceLabels.get(device.deviceId)}
               isCurrent={isCurrent(device.deviceId)}
               key={device.deviceId}
               onOpen={() => onOpenDevice(device.deviceId)}
