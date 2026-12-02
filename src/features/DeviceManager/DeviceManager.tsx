@@ -3,6 +3,7 @@
 import { isDesktop } from '@lobechat/const';
 import type { DeviceScope, DeviceVisibility } from '@lobechat/types';
 import { isManagedCloudDevice } from '@lobechat/types';
+import { labelDevices } from '@lobechat/utils/deviceLabel';
 import {
   ActionIcon,
   Button,
@@ -29,7 +30,6 @@ import {
   ZapIcon,
 } from 'lucide-react';
 import { memo, useMemo } from 'react';
-import { labelDevices } from '@lobechat/utils/deviceLabel';
 import { useTranslation } from 'react-i18next';
 
 import ManagedDeviceCreateEntry from '@/business/client/features/ManagedDeviceCreateEntry';
