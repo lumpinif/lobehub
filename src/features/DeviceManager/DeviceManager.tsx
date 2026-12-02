@@ -3,7 +3,7 @@
 import { isDesktop } from '@lobechat/const';
 import type { DeviceScope, DeviceVisibility } from '@lobechat/types';
 import { isManagedCloudDevice } from '@lobechat/types';
-import { labelDevices } from '@lobechat/utils/deviceLabel';
+import { duplicateNameIdFragments } from '@lobechat/utils/deviceLabel';
 import {
   ActionIcon,
   Button,
@@ -315,7 +315,7 @@ const DeviceManager = memo<DeviceManagerProps>((props) => {
   const { emptyKind, keyword, setKeyword, setVisibilityFilter, visibilityFilter, visibleDevices } =
     useDeviceListFilter(devices, { visibility: showVisibilityFilter });
   // Labelled over the whole list, so a filter never changes what a card is called.
-  const deviceLabels = useMemo(() => labelDevices(devices), [devices]);
+  const idFragments = useMemo(() => duplicateNameIdFragments(devices), [devices]);
   const isSearching = keyword.trim().length > 0;
   const managedDevices = visibleDevices.filter(isManagedCloudDevice);
   const ownDevices = visibleDevices.filter((d) => !isManagedCloudDevice(d));
@@ -591,7 +591,7 @@ const DeviceManager = memo<DeviceManagerProps>((props) => {
                   {managedDevices.map((device) => (
                     <DeviceCard
                       device={device}
-                      displayName={deviceLabels.get(device.deviceId)}
+                      idFragment={idFragments.get(device.deviceId)}
                       isCurrent={isCurrent(device.deviceId)}
                       key={device.deviceId}
                       onOpen={() => onOpenDevice(device.deviceId)}
@@ -636,7 +636,7 @@ const DeviceManager = memo<DeviceManagerProps>((props) => {
                 {ownDevices.map((device) => (
                   <DeviceCard
                     device={device}
-                    displayName={deviceLabels.get(device.deviceId)}
+                    idFragment={idFragments.get(device.deviceId)}
                     isCurrent={isCurrent(device.deviceId)}
                     key={device.deviceId}
                     onOpen={() => onOpenDevice(device.deviceId)}
@@ -651,7 +651,7 @@ const DeviceManager = memo<DeviceManagerProps>((props) => {
           {visibleDevices.map((device) => (
             <DeviceCard
               device={device}
-              displayName={deviceLabels.get(device.deviceId)}
+              idFragment={idFragments.get(device.deviceId)}
               isCurrent={isCurrent(device.deviceId)}
               key={device.deviceId}
               onOpen={() => onOpenDevice(device.deviceId)}
